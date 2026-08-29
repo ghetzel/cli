@@ -6,6 +6,7 @@ import (
 	"io/ioutil"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"time"
 )
@@ -331,13 +332,7 @@ func (a *App) Categories() CommandCategories {
 }
 
 func (a *App) hasFlag(flag Flag) bool {
-	for _, f := range a.Flags {
-		if flag == f {
-			return true
-		}
-	}
-
-	return false
+	return slices.Contains(a.Flags, flag)
 }
 
 func (a *App) appendFlag(flag Flag) {

@@ -104,7 +104,7 @@ var helpSubcommand = Command{
 }
 
 // Prints help for the App or Command
-type helpPrinter func(w io.Writer, templ string, data interface{})
+type helpPrinter func(w io.Writer, templ string, data any)
 
 var HelpPrinter helpPrinter = printHelp
 
@@ -176,7 +176,7 @@ func ShowCommandCompletions(ctx *Context, command string) {
 	}
 }
 
-func printHelp(out io.Writer, templ string, data interface{}) {
+func printHelp(out io.Writer, templ string, data any) {
 	funcMap := template.FuncMap{
 		"join": strings.Join,
 	}

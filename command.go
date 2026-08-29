@@ -3,6 +3,7 @@ package cli
 import (
 	"fmt"
 	"io/ioutil"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -192,12 +193,7 @@ func (c Command) Names() []string {
 
 // Returns true if Command.Name or Command.ShortName matches given name
 func (c Command) HasName(name string) bool {
-	for _, n := range c.Names() {
-		if n == name {
-			return true
-		}
-	}
-	return false
+	return slices.Contains(c.Names(), name)
 }
 
 func (c Command) startApp(ctx *Context) error {

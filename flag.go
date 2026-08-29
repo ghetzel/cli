@@ -49,8 +49,8 @@ func flagSet(name string, flags []Flag) *flag.FlagSet {
 }
 
 func eachName(longName string, fn func(string)) {
-	parts := strings.Split(longName, ",")
-	for _, name := range parts {
+	parts := strings.SplitSeq(longName, ",")
+	for name := range parts {
 		name = strings.Trim(name, " ")
 		fn(name)
 	}
@@ -94,7 +94,7 @@ func (f GenericFlag) FormatValueHelp() string {
 func (f GenericFlag) Apply(set *flag.FlagSet) {
 	val := f.Value
 	if f.EnvVar != "" {
-		for _, envVar := range strings.Split(f.EnvVar, ",") {
+		for envVar := range strings.SplitSeq(f.EnvVar, ",") {
 			envVar = strings.TrimSpace(envVar)
 			if envVal := os.Getenv(envVar); envVal != "" {
 				val.Set(envVal)
@@ -151,11 +151,11 @@ func (f StringSliceFlag) String() string {
 // Apply populates the flag given the flag set and environment
 func (f StringSliceFlag) Apply(set *flag.FlagSet) {
 	if f.EnvVar != "" {
-		for _, envVar := range strings.Split(f.EnvVar, ",") {
+		for envVar := range strings.SplitSeq(f.EnvVar, ",") {
 			envVar = strings.TrimSpace(envVar)
 			if envVal := os.Getenv(envVar); envVal != "" {
 				newVal := &StringSlice{}
-				for _, s := range strings.Split(envVal, ",") {
+				for s := range strings.SplitSeq(envVal, ",") {
 					s = strings.TrimSpace(s)
 					newVal.Set(s)
 				}
@@ -221,15 +221,15 @@ func (f IntSliceFlag) String() string {
 // Apply populates the flag given the flag set and environment
 func (f IntSliceFlag) Apply(set *flag.FlagSet) {
 	if f.EnvVar != "" {
-		for _, envVar := range strings.Split(f.EnvVar, ",") {
+		for envVar := range strings.SplitSeq(f.EnvVar, ",") {
 			envVar = strings.TrimSpace(envVar)
 			if envVal := os.Getenv(envVar); envVal != "" {
 				newVal := &IntSlice{}
-				for _, s := range strings.Split(envVal, ",") {
+				for s := range strings.SplitSeq(envVal, ",") {
 					s = strings.TrimSpace(s)
 					err := newVal.Set(s)
 					if err != nil {
-						fmt.Fprintf(os.Stderr, err.Error())
+						fmt.Fprint(os.Stderr, err.Error())
 					}
 				}
 				f.Value = newVal
@@ -268,7 +268,7 @@ func (f BoolFlag) String() string {
 func (f BoolFlag) Apply(set *flag.FlagSet) {
 	val := false
 	if f.EnvVar != "" {
-		for _, envVar := range strings.Split(f.EnvVar, ",") {
+		for envVar := range strings.SplitSeq(f.EnvVar, ",") {
 			envVar = strings.TrimSpace(envVar)
 			if envVal := os.Getenv(envVar); envVal != "" {
 				envValBool, err := strconv.ParseBool(envVal)
@@ -312,7 +312,7 @@ func (f BoolTFlag) String() string {
 func (f BoolTFlag) Apply(set *flag.FlagSet) {
 	val := true
 	if f.EnvVar != "" {
-		for _, envVar := range strings.Split(f.EnvVar, ",") {
+		for envVar := range strings.SplitSeq(f.EnvVar, ",") {
 			envVar = strings.TrimSpace(envVar)
 			if envVal := os.Getenv(envVar); envVal != "" {
 				envValBool, err := strconv.ParseBool(envVal)
@@ -363,7 +363,7 @@ func (f StringFlag) FormatValueHelp() string {
 // Apply populates the flag given the flag set and environment
 func (f StringFlag) Apply(set *flag.FlagSet) {
 	if f.EnvVar != "" {
-		for _, envVar := range strings.Split(f.EnvVar, ",") {
+		for envVar := range strings.SplitSeq(f.EnvVar, ",") {
 			envVar = strings.TrimSpace(envVar)
 			if envVal := os.Getenv(envVar); envVal != "" {
 				f.Value = envVal
@@ -404,7 +404,7 @@ func (f IntFlag) String() string {
 // Apply populates the flag given the flag set and environment
 func (f IntFlag) Apply(set *flag.FlagSet) {
 	if f.EnvVar != "" {
-		for _, envVar := range strings.Split(f.EnvVar, ",") {
+		for envVar := range strings.SplitSeq(f.EnvVar, ",") {
 			envVar = strings.TrimSpace(envVar)
 			if envVal := os.Getenv(envVar); envVal != "" {
 				envValInt, err := strconv.ParseInt(envVal, 0, 64)
@@ -448,7 +448,7 @@ func (f DurationFlag) String() string {
 // Apply populates the flag given the flag set and environment
 func (f DurationFlag) Apply(set *flag.FlagSet) {
 	if f.EnvVar != "" {
-		for _, envVar := range strings.Split(f.EnvVar, ",") {
+		for envVar := range strings.SplitSeq(f.EnvVar, ",") {
 			envVar = strings.TrimSpace(envVar)
 			if envVal := os.Getenv(envVar); envVal != "" {
 				envValDuration, err := time.ParseDuration(envVal)
@@ -492,7 +492,7 @@ func (f Float64Flag) String() string {
 // Apply populates the flag given the flag set and environment
 func (f Float64Flag) Apply(set *flag.FlagSet) {
 	if f.EnvVar != "" {
-		for _, envVar := range strings.Split(f.EnvVar, ",") {
+		for envVar := range strings.SplitSeq(f.EnvVar, ",") {
 			envVar = strings.TrimSpace(envVar)
 			if envVal := os.Getenv(envVar); envVal != "" {
 				envValFloat, err := strconv.ParseFloat(envVal, 10)
@@ -544,19 +544,19 @@ func unquoteUsage(usage string) (string, string) {
 }
 
 func prefixedNames(fullName, placeholder string) string {
-	var prefixed string
+	var prefixed strings.Builder
 	parts := strings.Split(fullName, ",")
 	for i, name := range parts {
 		name = strings.Trim(name, " ")
-		prefixed += prefixFor(name) + name
+		prefixed.WriteString(prefixFor(name) + name)
 		if placeholder != "" {
-			prefixed += " " + placeholder
+			prefixed.WriteString(" " + placeholder)
 		}
 		if i < len(parts)-1 {
-			prefixed += ", "
+			prefixed.WriteString(", ")
 		}
 	}
-	return prefixed
+	return prefixed.String()
 }
 
 func withEnvHint(envVar, str string) string {

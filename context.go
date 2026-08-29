@@ -67,7 +67,7 @@ func (c *Context) IntSlice(name string) []int {
 }
 
 // Looks up the value of a local generic flag, returns nil if no generic flag exists
-func (c *Context) Generic(name string) interface{} {
+func (c *Context) Generic(name string) any {
 	return lookupGeneric(name, c.flagSet)
 }
 
@@ -120,7 +120,7 @@ func (c *Context) GlobalIntSlice(name string) []int {
 }
 
 // Looks up the value of a global generic flag, returns nil if no generic flag exists
-func (c *Context) GlobalGeneric(name string) interface{} {
+func (c *Context) GlobalGeneric(name string) any {
 	if fs := lookupGlobalFlagSet(name, c); fs != nil {
 		return lookupGeneric(name, fs)
 	}
@@ -163,7 +163,7 @@ func (c *Context) GlobalIsSet(name string) bool {
 // Returns a slice of flag names used in this context.
 func (c *Context) FlagNames() (names []string) {
 	for _, flag := range c.Command.Flags {
-		name := strings.Split(flag.GetName(), ",")[0]
+		name, _, _ := strings.Cut(flag.GetName(), ",")
 		if name == "help" {
 			continue
 		}
@@ -175,7 +175,7 @@ func (c *Context) FlagNames() (names []string) {
 // Returns a slice of global flag names used by the app.
 func (c *Context) GlobalFlagNames() (names []string) {
 	for _, flag := range c.App.Flags {
-		name := strings.Split(flag.GetName(), ",")[0]
+		name, _, _ := strings.Cut(flag.GetName(), ",")
 		if name == "help" || name == "version" {
 			continue
 		}
@@ -317,7 +317,7 @@ func lookupIntSlice(name string, set *flag.FlagSet) []int {
 	return nil
 }
 
-func lookupGeneric(name string, set *flag.FlagSet) interface{} {
+func lookupGeneric(name string, set *flag.FlagSet) any {
 	f := set.Lookup(name)
 	if f != nil {
 		return f.Value

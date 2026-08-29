@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/codegangsta/cli"
+	"go.gary.cool/cli"
 )
 
 // FlagInputSourceExtension is an extension interface of cli.Flag that
@@ -411,7 +411,7 @@ func (f *Float64Flag) Apply(set *flag.FlagSet) {
 }
 
 func isEnvVarSet(envVars string) bool {
-	for _, envVar := range strings.Split(envVars, ",") {
+	for envVar := range strings.SplitSeq(envVars, ",") {
 		envVar = strings.TrimSpace(envVar)
 		if envVal := os.Getenv(envVar); envVal != "" {
 			// TODO: Can't use this for bools as
@@ -431,8 +431,8 @@ func float64ToString(f float64) string {
 }
 
 func eachName(longName string, fn func(string)) {
-	parts := strings.Split(longName, ",")
-	for _, name := range parts {
+	parts := strings.SplitSeq(longName, ",")
+	for name := range parts {
 		name = strings.Trim(name, " ")
 		fn(name)
 	}

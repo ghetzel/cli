@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/codegangsta/cli"
+	"go.gary.cool/cli"
 )
 
 type testApplyInputSource struct {
@@ -20,7 +20,7 @@ type testApplyInputSource struct {
 	ContextValue       flag.Value
 	EnvVarValue        string
 	EnvVarName         string
-	MapValue           interface{}
+	MapValue           any
 }
 
 func TestGenericApplyInputSourceValue(t *testing.T) {
@@ -296,7 +296,7 @@ func TestFloat64ApplyInputSourceMethodEnvVarSet(t *testing.T) {
 }
 
 func runTest(t *testing.T, test testApplyInputSource) *cli.Context {
-	inputSource := &MapInputSource{valueMap: map[string]interface{}{test.FlagName: test.MapValue}}
+	inputSource := &MapInputSource{valueMap: map[string]any{test.FlagName: test.MapValue}}
 	set := flag.NewFlagSet(test.FlagSetName, flag.ContinueOnError)
 	c := cli.NewContext(nil, set, nil)
 	if test.EnvVarName != "" && test.EnvVarValue != "" {

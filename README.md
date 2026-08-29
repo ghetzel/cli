@@ -1,6 +1,6 @@
-[![Coverage](http://gocover.io/_badge/github.com/codegangsta/cli?0)](http://gocover.io/github.com/codegangsta/cli)
+[![Coverage](http://gocover.io/_badge/go.gary.cool/cli?0)](http://gocover.io/go.gary.cool/cli)
 [![Build Status](https://travis-ci.org/codegangsta/cli.svg?branch=master)](https://travis-ci.org/codegangsta/cli)
-[![GoDoc](https://godoc.org/github.com/codegangsta/cli?status.svg)](https://godoc.org/github.com/codegangsta/cli)
+[![GoDoc](https://godoc.org/go.gary.cool/cli?status.svg)](https://godoc.org/go.gary.cool/cli)
 [![codebeat](https://codebeat.co/badges/0a8f30aa-f975-404b-b878-5fab3ae1cc5f)](https://codebeat.co/projects/github-com-codegangsta-cli)
 
 # cli.go
@@ -19,7 +19,7 @@ Make sure you have a working Go environment (go 1.1+ is *required*). [See the in
 
 To install `cli.go`, simply run:
 ```
-$ go get github.com/codegangsta/cli
+$ go get go.gary.cool/cli
 ```
 
 Make sure your `PATH` includes to the `$GOPATH/bin` directory so your commands can be easily used:
@@ -36,7 +36,7 @@ package main
 
 import (
   "os"
-  "github.com/codegangsta/cli"
+  "go.gary.cool/cli"
 )
 
 func main() {
@@ -51,7 +51,7 @@ package main
 
 import (
   "os"
-  "github.com/codegangsta/cli"
+  "go.gary.cool/cli"
 )
 
 func main() {
@@ -79,7 +79,7 @@ package main
 
 import (
   "os"
-  "github.com/codegangsta/cli"
+  "go.gary.cool/cli"
 )
 
 func main() {
@@ -193,7 +193,7 @@ app.Action = func(c *cli.Context) {
 ...
 ```
 
-See full list of flags at http://godoc.org/github.com/codegangsta/cli
+See full list of flags at http://godoc.org/go.gary.cool/cli
 
 #### Placeholder Values
 
@@ -214,7 +214,7 @@ Will result in help output like:
 --config FILE, -c FILE   Load configuration from FILE
 ```
 
-Note that only the first placeholder is used. Subsequent back-quoted words will be left as-is. 
+Note that only the first placeholder is used. Subsequent back-quoted words will be left as-is.
 
 #### Alternate Names
 
@@ -276,8 +276,8 @@ Initialization must also occur for these flags. Below is an example initializing
   command.Before = altsrc.InitInputSourceWithContext(command.Flags, NewYamlSourceFromFlagFunc("load"))
 ```
 
-The code above will use the "load" string as a flag name to get the file name of a yaml file from the cli.Context. 
-It will then use that file name to initialize the yaml input source for any flags that are defined on that command. 
+The code above will use the "load" string as a flag name to get the file name of a yaml file from the cli.Context.
+It will then use that file name to initialize the yaml input source for any flags that are defined on that command.
 As a note the "load" flag used would also have to be defined on the command flags in order for this code snipped to work.
 
 Currently only YAML files are supported but developers can add support for other input sources by implementing the

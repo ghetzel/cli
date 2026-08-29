@@ -5,13 +5,13 @@ import (
 	"reflect"
 	"time"
 
-	"github.com/codegangsta/cli"
+	"go.gary.cool/cli"
 )
 
 // MapInputSource implements InputSourceContext to return
 // data from the map that is loaded.
 type MapInputSource struct {
-	valueMap map[string]interface{}
+	valueMap map[string]any
 }
 
 // Int returns an int from the map if it exists otherwise returns 0
@@ -141,7 +141,7 @@ func (fsm *MapInputSource) BoolT(name string) (bool, error) {
 	return true, nil
 }
 
-func incorrectTypeForFlagError(name, expectedTypeName string, value interface{}) error {
+func incorrectTypeForFlagError(name, expectedTypeName string, value any) error {
 	valueType := reflect.TypeOf(value)
 	valueTypeName := ""
 	if valueType != nil {

@@ -1,7 +1,7 @@
 // Disabling building of yaml support in cases where golang is 1.0 or 1.1
 // as the encoding library is not implemented or supported.
 
-// +build go1.2
+//go:build go1.2
 
 package altsrc
 
@@ -12,7 +12,7 @@ import (
 	"net/url"
 	"os"
 
-	"github.com/codegangsta/cli"
+	"go.gary.cool/cli"
 
 	"gopkg.in/yaml.v2"
 )
@@ -24,7 +24,7 @@ type yamlSourceContext struct {
 // NewYamlSourceFromFile creates a new Yaml InputSourceContext from a filepath.
 func NewYamlSourceFromFile(file string) (InputSourceContext, error) {
 	ysc := &yamlSourceContext{FilePath: file}
-	var results map[string]interface{}
+	var results map[string]any
 	err := readCommandYaml(ysc.FilePath, &results)
 	if err != nil {
 		return nil, fmt.Errorf("Unable to load Yaml file '%s': inner error: \n'%v'", ysc.FilePath, err.Error())
@@ -41,7 +41,7 @@ func NewYamlSourceFromFlagFunc(flagFileName string) func(context *cli.Context) (
 	}
 }
 
-func readCommandYaml(filePath string, container interface{}) (err error) {
+func readCommandYaml(filePath string, container any) (err error) {
 	b, err := loadDataFrom(filePath)
 	if err != nil {
 		return err
